@@ -10,13 +10,10 @@ import {
   Bot,
   CalendarCheck,
   BookOpen,
-  LayoutDashboard,
   ArrowRight,
   ShieldCheck,
   Droplet,
-  Sun,
   AlertTriangle,
-  Award,
   ChevronRight,
   Sparkles
 } from 'lucide-react';
@@ -26,7 +23,7 @@ import { WeatherData } from '../types';
 import { SprayingStatusBadge } from '../components/SprayingStatusBadge';
 
 export const HomePage: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, translateWeatherCondition, translateStateName } = useLanguage();
   const [weather, setWeather] = useState<WeatherData | null>(null);
 
   useEffect(() => {
@@ -37,76 +34,76 @@ export const HomePage: React.FC = () => {
 
   const featureCards = [
     {
-      title: 'AI Crop Disease Detection',
-      desc: 'Upload leaf photos to identify fungal, bacterial, or viral diseases with organic & chemical guidance.',
+      title: t('feat_disease_title'),
+      desc: t('feat_disease_desc'),
       icon: ScanLine,
       link: '/disease-detection',
       color: 'from-emerald-500 to-green-600',
-      badge: 'Vision AI'
+      badge: t('feat_disease_badge')
     },
     {
-      title: 'Smart Pesticide Advisory',
-      desc: 'Access verified CIBRC approved label dosages, Pre-Harvest Intervals (PHI), PPE and dilution ratios.',
+      title: t('feat_pesticide_title'),
+      desc: t('feat_pesticide_desc'),
       icon: ShieldAlert,
       link: '/crops',
       color: 'from-blue-500 to-indigo-600',
-      badge: 'CIBRC Verified'
+      badge: t('feat_pesticide_badge')
     },
     {
-      title: 'Organic Alternatives',
-      desc: 'Discover evidence-based bio-pesticides, botanical extracts (Neem, Dashaparni), and Jeevamrutha recipes.',
+      title: t('feat_organic_title'),
+      desc: t('feat_organic_desc'),
       icon: Leaf,
       link: '/organic',
       color: 'from-green-600 to-emerald-700',
-      badge: 'Eco-Friendly'
+      badge: t('feat_organic_badge')
     },
     {
-      title: 'Chemical vs Organic Comparison',
-      desc: 'Side-by-side cost, safety, environmental footprint, and efficacy breakdown for informed decisions.',
+      title: t('feat_comparison_title'),
+      desc: t('feat_comparison_desc'),
       icon: Scale,
       link: '/comparison',
       color: 'from-amber-500 to-orange-600',
-      badge: 'Decision Tool'
+      badge: t('feat_comparison_badge')
     },
     {
-      title: 'Weather & Spraying Advisory',
-      desc: 'Live Open-Meteo forecasts with smart alerts preventing chemical wash-off and dangerous drift.',
+      title: t('feat_weather_title'),
+      desc: t('feat_weather_desc'),
       icon: CloudSun,
       link: '/weather',
       color: 'from-sky-500 to-blue-600',
-      badge: 'Live Forecast'
+      badge: t('feat_weather_badge')
     },
     {
-      title: 'AI Farming Assistant',
-      desc: 'Multilingual conversational chatbot providing instant grounded agronomy guidance with voice support.',
+      title: t('feat_assistant_title'),
+      desc: t('feat_assistant_desc'),
       icon: Bot,
       link: '/ai-assistant',
       color: 'from-teal-500 to-emerald-600',
-      badge: 'Voice & Multilingual'
+      badge: t('feat_assistant_badge')
     },
     {
-      title: 'Farming Activity Tracker',
-      desc: 'Log spraying dates, products, costs, and set automated follow-up reminders to track field health.',
+      title: t('feat_tracker_title'),
+      desc: t('feat_tracker_desc'),
       icon: CalendarCheck,
       link: '/tracker',
       color: 'from-purple-500 to-indigo-600',
-      badge: 'Farm Logbook'
+      badge: t('feat_tracker_badge')
     },
     {
-      title: 'Organic Awareness Hub',
-      desc: 'Comprehensive educational articles on composting, vermicomposting, soil organic carbon, and IPM.',
+      title: t('feat_awareness_title'),
+      desc: t('feat_awareness_desc'),
       icon: BookOpen,
       link: '/awareness',
       color: 'from-lime-600 to-green-700',
-      badge: 'ICAR Knowledge'
+      badge: t('feat_awareness_badge')
     },
     {
-      title: 'Location-Based Advisory',
-      desc: 'Customized seasonal advisories tailored to your State, District, and specific crop cycles.',
+      title: t('feat_regional_title'),
+      desc: t('feat_regional_desc'),
       icon: MapPin,
       link: '/regional',
       color: 'from-amber-600 to-yellow-700',
-      badge: 'Regional KVK'
+      badge: t('feat_regional_badge')
     }
   ];
 
@@ -121,7 +118,7 @@ export const HomePage: React.FC = () => {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 px-3.5 py-1.5 rounded-full text-xs font-semibold text-emerald-200 mb-6 backdrop-blur-sm shadow-inner">
             <Sparkles className="w-4 h-4 text-emerald-300" />
-            <span>AI-Powered Pesticide Advisory & Sustainable Agriculture</span>
+            <span>{t('hero_badge')}</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
@@ -168,11 +165,13 @@ export const HomePage: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-xs text-emerald-200 font-medium">
-                    {weather.district}, {weather.state}
+                    {weather.district}, {translateStateName(weather.state)}
                   </div>
                   <div className="text-lg font-bold text-white flex items-center gap-2">
                     <span>{weather.current.temperature}°C</span>
-                    <span className="text-xs font-normal text-emerald-200">({weather.current.condition})</span>
+                    <span className="text-xs font-normal text-emerald-200">
+                      ({translateWeatherCondition(weather.current.condition)})
+                    </span>
                   </div>
                 </div>
               </div>
@@ -180,9 +179,9 @@ export const HomePage: React.FC = () => {
               <div className="flex items-center gap-4 text-xs text-emerald-100">
                 <div className="flex items-center gap-1">
                   <Droplet className="w-3.5 h-3.5 text-sky-300" />
-                  <span>Humidity: {weather.current.humidity}%</span>
+                  <span>{t('humidity_label')}: {weather.current.humidity}%</span>
                 </div>
-                <div>Wind: {weather.current.wind_speed} km/h</div>
+                <div>{t('wind_label')}: {weather.current.wind_speed} km/h</div>
               </div>
 
               <div>
@@ -208,9 +207,9 @@ export const HomePage: React.FC = () => {
               <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mb-4">
                 <AlertTriangle className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-gray-900 mb-2">The Chemical Crisis</h3>
+              <h3 className="text-base font-bold text-gray-900 mb-2">{t('why_card1_title')}</h3>
               <p className="text-xs text-gray-600 leading-relaxed">
-                Excessive, uncalibrated pesticide usage leads to soil toxicity, groundwater contamination, pest resistance resurgence, and acute health hazards for spraying operators.
+                {t('why_card1_desc')}
               </p>
             </div>
 
@@ -218,9 +217,9 @@ export const HomePage: React.FC = () => {
               <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
                 <Scale className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-gray-900 mb-2">Knowledge Imbalance</h3>
+              <h3 className="text-base font-bold text-gray-900 mb-2">{t('why_card2_title')}</h3>
               <p className="text-xs text-gray-600 leading-relaxed">
-                Farmers often lack verified label instructions for correct dilution and Pre-Harvest Intervals (PHI), leading to rejected harvests and unnecessary input expenditure.
+                {t('why_card2_desc')}
               </p>
             </div>
 
@@ -228,9 +227,9 @@ export const HomePage: React.FC = () => {
               <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-gray-900 mb-2">The KrishiRakshak Solution</h3>
+              <h3 className="text-base font-bold text-gray-900 mb-2">{t('why_card3_title')}</h3>
               <p className="text-xs text-gray-600 leading-relaxed">
-                We empower farmers with instant AI diagnostics, official CIBRC safety labels, evidence-based organic formulations, and weather-synchronized spraying windows.
+                {t('why_card3_desc')}
               </p>
             </div>
           </div>
@@ -241,17 +240,17 @@ export const HomePage: React.FC = () => {
       <section className="py-16 px-4 bg-emerald-50/40">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-12">
-            <span className="text-xs font-semibold text-emerald-700 uppercase tracking-widest">Simple & Effective</span>
+            <span className="text-xs font-semibold text-emerald-700 uppercase tracking-widest">{t('how_subtitle')}</span>
             <h2 className="text-3xl font-extrabold text-emerald-950 mt-1">{t('how_it_works')}</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {[
-              { num: '01', title: t('how_step1'), desc: 'Select or register your standing crops in your farm profile.' },
-              { num: '02', title: t('how_step2'), desc: 'Upload crop photos for instant symptom and leaf blight analysis.' },
-              { num: '03', title: t('how_step3'), desc: 'Check verified label dosages, safety PPE, and waiting periods.' },
-              { num: '04', title: t('how_step4'), desc: 'Explore natural recipes like Jeevamrutha and bio-agents.' },
-              { num: '05', title: t('how_step5'), desc: 'Log treatments and monitor harvest safety in your dashboard.' }
+              { num: '01', title: t('how_step1'), desc: t('how_step1_desc') },
+              { num: '02', title: t('how_step2'), desc: t('how_step2_desc') },
+              { num: '03', title: t('how_step3'), desc: t('how_step3_desc') },
+              { num: '04', title: t('how_step4'), desc: t('how_step4_desc') },
+              { num: '05', title: t('how_step5'), desc: t('how_step5_desc') }
             ].map((step, idx) => (
               <div key={idx} className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-xs relative flex flex-col justify-between">
                 <div>
@@ -274,7 +273,7 @@ export const HomePage: React.FC = () => {
       <section className="py-16 px-4 bg-white">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
-            <span className="text-xs font-semibold text-emerald-700 uppercase tracking-widest">Complete AgriTech Suite</span>
+            <span className="text-xs font-semibold text-emerald-700 uppercase tracking-widest">{t('features_subtitle')}</span>
             <h2 className="text-3xl font-extrabold text-emerald-950 mt-1">{t('features_title')}</h2>
           </div>
 
@@ -305,7 +304,7 @@ export const HomePage: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-1 text-xs font-bold text-emerald-700 group-hover:translate-x-1 transition-transform">
-                    <span>Explore Module</span>
+                    <span>{t('btn_explore')}</span>
                     <ArrowRight className="w-4 h-4" />
                   </div>
                 </Link>
@@ -319,23 +318,23 @@ export const HomePage: React.FC = () => {
       <section className="py-16 px-4 bg-gradient-to-br from-emerald-800 to-green-900 text-white">
         <div className="container mx-auto max-w-4xl text-center">
           <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">
-            Protect Your Harvest with Responsible Science
+            {t('cta_title')}
           </h2>
           <p className="text-sm sm:text-base text-emerald-100 max-w-2xl mx-auto mb-8 leading-relaxed">
-            Join thousands of progressive farmers transforming their crop yields, lowering chemical input costs, and transitioning toward safe, certified sustainable agriculture.
+            {t('cta_desc')}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/auth"
               className="px-6 py-3.5 rounded-xl font-bold text-sm bg-white text-emerald-900 hover:bg-emerald-50 transition shadow-md"
             >
-              Register Farmer Profile
+              {t('cta_btn_register')}
             </Link>
             <Link
               to="/crops"
               className="px-6 py-3.5 rounded-xl font-semibold text-sm bg-emerald-700 text-white hover:bg-emerald-600 border border-emerald-500 transition"
             >
-              Browse Pesticide Database
+              {t('cta_btn_pesticides')}
             </Link>
           </div>
         </div>

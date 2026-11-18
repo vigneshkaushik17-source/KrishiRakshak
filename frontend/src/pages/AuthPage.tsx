@@ -5,9 +5,6 @@ import {
   Lock,
   Mail,
   User,
-  Phone,
-  MapPin,
-  Globe,
   Sparkles,
   AlertCircle
 } from 'lucide-react';
@@ -20,7 +17,7 @@ export const AuthPage: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
 
   const { login, register } = useAuth();
-  const { setLanguage } = useLanguage();
+  const { t, setLanguage, translateStateName } = useLanguage();
   const navigate = useNavigate();
 
   // Login form
@@ -89,12 +86,12 @@ export const AuthPage: React.FC = () => {
             <Leaf className="w-7 h-7" />
           </div>
           <h1 className="text-2xl font-extrabold text-emerald-950">
-            {isRegister ? 'Register Farmer Profile' : 'Sign in to KrishiRakshak'}
+            {isRegister ? t('tab_register') : `${t('tab_signin')} - ${t('site_name')}`}
           </h1>
           <p className="text-xs text-gray-500 mt-1">
             {isRegister
-              ? 'Join our sustainable agricultural network'
-              : 'Access your farm crops, spray logs, and advisories'}
+              ? t('auth_subtitle')
+              : t('tagline')}
           </p>
         </div>
 
@@ -103,13 +100,13 @@ export const AuthPage: React.FC = () => {
           <div className="mb-6 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
             <div className="text-xs text-emerald-900 font-semibold mb-2 flex items-center justify-center gap-1">
               <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Instant Demonstration Access</span>
+              <span>{t('btn_quick_demo_login')}</span>
             </div>
             <button
               type="button"
               onClick={quickDemoLogin}
               disabled={loading}
-              className="w-full py-2 px-3 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-xs"
+              className="w-full py-2 px-3 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-xs cursor-pointer"
             >
               1-Click Demo Login (Vignesh)
             </button>
@@ -129,24 +126,24 @@ export const AuthPage: React.FC = () => {
           <button
             type="button"
             onClick={() => { setIsRegister(false); setError(null); }}
-            className={`flex-1 py-2 font-bold text-center border-b-2 transition ${
+            className={`flex-1 py-2 font-bold text-center border-b-2 transition cursor-pointer ${
               !isRegister
                 ? 'border-emerald-600 text-emerald-800'
                 : 'border-transparent text-gray-400 hover:text-gray-600'
             }`}
           >
-            Login
+            {t('tab_signin')}
           </button>
           <button
             type="button"
             onClick={() => { setIsRegister(true); setError(null); }}
-            className={`flex-1 py-2 font-bold text-center border-b-2 transition ${
+            className={`flex-1 py-2 font-bold text-center border-b-2 transition cursor-pointer ${
               isRegister
                 ? 'border-emerald-600 text-emerald-800'
                 : 'border-transparent text-gray-400 hover:text-gray-600'
             }`}
           >
-            Register New Farmer
+            {t('tab_register')}
           </button>
         </div>
 
@@ -154,7 +151,7 @@ export const AuthPage: React.FC = () => {
         {!isRegister ? (
           <form onSubmit={handleLoginSubmit} className="space-y-4 text-xs">
             <div>
-              <label className="block font-semibold text-gray-700 mb-1">Email Address:</label>
+              <label className="block font-semibold text-gray-700 mb-1">{t('field_email_address')}</label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
@@ -169,7 +166,7 @@ export const AuthPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block font-semibold text-gray-700 mb-1">Password:</label>
+              <label className="block font-semibold text-gray-700 mb-1">{t('field_password')}</label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
@@ -185,16 +182,16 @@ export const AuthPage: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl font-bold text-sm bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-md disabled:opacity-50"
+              className="w-full py-3 rounded-xl font-bold text-sm bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-md disabled:opacity-50 cursor-pointer"
             >
-              {loading ? 'Authenticating...' : 'Sign In'}
+              {loading ? t('loading') : t('btn_signin_submit')}
             </button>
           </form>
         ) : (
           /* Register Form */
           <form onSubmit={handleRegisterSubmit} className="space-y-4 text-xs">
             <div>
-              <label className="block font-semibold text-gray-700 mb-1">Full Name:</label>
+              <label className="block font-semibold text-gray-700 mb-1">{t('field_full_name')}</label>
               <div className="relative">
                 <User className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
@@ -210,7 +207,7 @@ export const AuthPage: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block font-semibold text-gray-700 mb-1">Email:</label>
+                <label className="block font-semibold text-gray-700 mb-1">{t('field_email_address')}</label>
                 <input
                   type="email"
                   required
@@ -221,7 +218,7 @@ export const AuthPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block font-semibold text-gray-700 mb-1">Mobile:</label>
+                <label className="block font-semibold text-gray-700 mb-1">{t('field_mobile_number')}</label>
                 <input
                   type="text"
                   placeholder="+91 98765 00000"
@@ -233,11 +230,10 @@ export const AuthPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block font-semibold text-gray-700 mb-1">Password:</label>
+              <label className="block font-semibold text-gray-700 mb-1">{t('field_password')}</label>
               <input
                 type="password"
                 required
-                placeholder="Choose strong password"
                 value={regData.password}
                 onChange={(e) => setRegData({ ...regData, password: e.target.value })}
                 className="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
@@ -246,23 +242,23 @@ export const AuthPage: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block font-semibold text-gray-700 mb-1">State:</label>
+                <label className="block font-semibold text-gray-700 mb-1">{t('field_state')}</label>
                 <select
                   value={regData.state}
                   onChange={(e) => setRegData({ ...regData, state: e.target.value })}
                   className="w-full px-2 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
                 >
-                  <option value="Karnataka">Karnataka</option>
-                  <option value="Maharashtra">Maharashtra</option>
-                  <option value="Punjab">Punjab</option>
-                  <option value="Uttar Pradesh">Uttar Pradesh</option>
-                  <option value="Andhra Pradesh">Andhra Pradesh</option>
-                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="Karnataka">{translateStateName('Karnataka')}</option>
+                  <option value="Maharashtra">{translateStateName('Maharashtra')}</option>
+                  <option value="Punjab">{translateStateName('Punjab')}</option>
+                  <option value="Uttar Pradesh">{translateStateName('Uttar Pradesh')}</option>
+                  <option value="Andhra Pradesh">{translateStateName('Andhra Pradesh')}</option>
+                  <option value="Tamil Nadu">{translateStateName('Tamil Nadu')}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block font-semibold text-gray-700 mb-1">District:</label>
+                <label className="block font-semibold text-gray-700 mb-1">{t('field_district')}</label>
                 <input
                   type="text"
                   value={regData.district}
@@ -273,7 +269,7 @@ export const AuthPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block font-semibold text-gray-700 mb-1">Preferred Language:</label>
+              <label className="block font-semibold text-gray-700 mb-1">{t('field_preferred_language')}</label>
               <select
                 value={regData.preferred_language}
                 onChange={(e) => setRegData({ ...regData, preferred_language: e.target.value })}
@@ -288,9 +284,9 @@ export const AuthPage: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl font-bold text-sm bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-md disabled:opacity-50"
+              className="w-full py-3 rounded-xl font-bold text-sm bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-md disabled:opacity-50 cursor-pointer"
             >
-              {loading ? 'Creating Profile...' : 'Complete Registration'}
+              {loading ? t('loading') : t('btn_register_submit')}
             </button>
           </form>
         )}

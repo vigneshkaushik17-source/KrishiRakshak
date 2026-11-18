@@ -47,9 +47,9 @@ export const Navbar: React.FC = () => {
       <div className="bg-emerald-800 text-white text-xs py-1 px-4 text-center font-medium flex items-center justify-between">
         <div className="container mx-auto flex items-center justify-between">
           <span className="hidden sm:inline">🌱 {t('tagline')}</span>
-          <span className="sm:hidden">🌱 KrishiRakshak AgriTech</span>
+          <span className="sm:hidden">🌱 {t('site_name')}</span>
           <div className="flex items-center gap-3">
-            <span className="text-emerald-200 text-[11px] hidden md:inline">ICAR & CIBRC Safety Verified</span>
+            <span className="text-emerald-200 text-[11px] hidden md:inline">{t('nav_safety_banner')}</span>
             <div className="flex items-center gap-1 bg-emerald-900/60 px-2 py-0.5 rounded-full border border-emerald-700/50">
               <Globe className="w-3 h-3 text-emerald-300" />
               <select
@@ -76,7 +76,7 @@ export const Navbar: React.FC = () => {
           </div>
           <div>
             <div className="text-xl font-bold tracking-tight text-emerald-950 flex items-center gap-1.5 font-sans">
-              <span>Krishi<span className="text-emerald-600">Rakshak</span></span>
+              <span>{t('site_name')}</span>
               <span className="bg-emerald-100 text-emerald-800 text-[10px] font-semibold px-1.5 py-0.5 rounded">AI</span>
             </div>
             <p className="text-[10px] text-gray-500 font-medium tracking-wide -mt-0.5 hidden sm:block">
@@ -130,7 +130,7 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/dashboard"
                 className="flex items-center gap-1.5 py-1 px-2 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-medium hover:bg-emerald-100 transition"
-                title={`Logged in as ${user.full_name}`}
+                title={`${t('nav_logged_in_as')} ${user.full_name}`}
               >
                 <div className="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">
                   {user.full_name.charAt(0).toUpperCase()}
@@ -139,8 +139,8 @@ export const Navbar: React.FC = () => {
               </Link>
               <button
                 onClick={logout}
-                title="Logout"
-                className="p-1.5 text-gray-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition"
+                title={t('nav_logout')}
+                className="p-1.5 text-gray-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
               </button>

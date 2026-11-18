@@ -4,18 +4,15 @@ import {
   Plus,
   Trash2,
   Clock,
-  DollarSign,
   Leaf,
-  Filter,
-  CheckCircle2,
-  Calendar,
-  Sparkles,
-  AlertCircle
+  Filter
 } from 'lucide-react';
 import { api } from '../services/api';
 import { FarmingActivity } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 
 export const ActivityTrackerPage: React.FC = () => {
+  const { t, translateCropName, translateActivityType } = useLanguage();
   const [activities, setActivities] = useState<FarmingActivity[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [showModal, setShowModal] = useState<boolean>(false);
@@ -77,7 +74,7 @@ export const ActivityTrackerPage: React.FC = () => {
       });
       loadActivities();
     } catch (err: any) {
-      alert(err.message || 'Failed to save activity');
+      alert(err.message || t('please_wait'));
     }
   };
 
@@ -104,39 +101,39 @@ export const ActivityTrackerPage: React.FC = () => {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-semibold mb-2">
             <CalendarCheck className="w-4 h-4 text-purple-700" />
-            <span>Feature 10: Farming Activity Tracker</span>
+            <span>{t('tracker_badge')}</span>
           </div>
           <h1 className="text-3xl font-extrabold text-emerald-950">
-            Field Treatment Logbook & Timeline
+            {t('tracker_title')}
           </h1>
           <p className="text-xs text-gray-500">
-            Record chemical sprays, bio-pesticide applications, soil amendments, and track upcoming follow-up dates.
+            {t('tracker_desc')}
           </p>
         </div>
 
         <button
           onClick={() => setShowModal(true)}
-          className="px-4 py-2.5 rounded-xl font-bold text-xs bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-xs flex items-center gap-1.5 self-start sm:self-auto"
+          className="px-4 py-2.5 rounded-xl font-bold text-xs bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-xs flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
         >
           <Plus className="w-4 h-4" />
-          <span>Log New Activity</span>
+          <span>{t('btn_log_new_activity')}</span>
         </button>
       </div>
 
       {/* Summary KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-8">
         <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-2xs">
-          <div className="text-[11px] text-gray-500 font-medium mb-1">Total Activities Logged</div>
+          <div className="text-[11px] text-gray-500 font-medium mb-1">{t('stat_total_logs')}</div>
           <div className="text-2xl font-extrabold text-gray-900">{activities.length}</div>
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-2xs">
-          <div className="text-[11px] text-gray-500 font-medium mb-1">Total Input Expenditure</div>
+          <div className="text-[11px] text-gray-500 font-medium mb-1">{t('stat_total_cost')}</div>
           <div className="text-2xl font-extrabold text-emerald-800">₹{totalCost.toLocaleString('en-IN')}</div>
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-2xs">
-          <div className="text-[11px] text-gray-500 font-medium mb-1">Organic Applications</div>
+          <div className="text-[11px] text-gray-500 font-medium mb-1">{t('stat_organic_count')}</div>
           <div className="text-2xl font-extrabold text-green-600 flex items-center gap-1.5">
             <Leaf className="w-5 h-5 text-green-500" />
             <span>{organicCount}</span>
@@ -144,7 +141,7 @@ export const ActivityTrackerPage: React.FC = () => {
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-2xs">
-          <div className="text-[11px] text-gray-500 font-medium mb-1">Chemical Applications</div>
+          <div className="text-[11px] text-gray-500 font-medium mb-1">{t('badge_chemical')}</div>
           <div className="text-2xl font-extrabold text-blue-600">{chemicalCount}</div>
         </div>
       </div>
@@ -153,13 +150,13 @@ export const ActivityTrackerPage: React.FC = () => {
       <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-xs mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-xs font-semibold text-gray-700">
           <Filter className="w-4 h-4 text-emerald-600" />
-          <span>Filter Activities:</span>
+          <span>{t('filter_by_crop')}:</span>
         </div>
 
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <input
             type="text"
-            placeholder="Filter by crop (e.g. Tomato)..."
+            placeholder={t('filter_all_crops')}
             value={cropFilter}
             onChange={(e) => setCropFilter(e.target.value)}
             className="w-full sm:w-56 text-xs px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
@@ -170,9 +167,9 @@ export const ActivityTrackerPage: React.FC = () => {
             onChange={(e) => setOrganicFilter(e.target.value)}
             className="text-xs px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
           >
-            <option value="">All Treatments</option>
-            <option value="true">Organic Only</option>
-            <option value="false">Chemical Only</option>
+            <option value="">{t('filter_treatment_all')}</option>
+            <option value="true">{t('filter_treatment_organic')}</option>
+            <option value="false">{t('filter_treatment_chemical')}</option>
           </select>
         </div>
       </div>
@@ -181,18 +178,18 @@ export const ActivityTrackerPage: React.FC = () => {
       {loading ? (
         <div className="py-20 text-center">
           <div className="w-8 h-8 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-xs text-gray-500">Loading farming timeline...</p>
+          <p className="text-xs text-gray-500">{t('loading')}</p>
         </div>
       ) : activities.length === 0 ? (
         <div className="bg-white p-12 text-center rounded-2xl border border-gray-200">
           <CalendarCheck className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-          <h3 className="text-sm font-bold text-gray-700 mb-1">No activities logged yet</h3>
-          <p className="text-xs text-gray-500 mb-4">Keep a detailed record of your sprays, inputs, and costs.</p>
+          <h3 className="text-sm font-bold text-gray-700 mb-1">{t('no_activities_logged')}</h3>
+          <p className="text-xs text-gray-500 mb-4">{t('tracker_desc')}</p>
           <button
             onClick={() => setShowModal(true)}
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition"
+            className="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer"
           >
-            Add First Activity
+            {t('btn_log_new_activity')}
           </button>
         </div>
       ) : (
@@ -215,9 +212,9 @@ export const ActivityTrackerPage: React.FC = () => {
 
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className="text-xs font-bold text-gray-900">{act.crop_name}</span>
+                    <span className="text-xs font-bold text-gray-900">{translateCropName(act.crop_name)}</span>
                     <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md bg-gray-100 text-gray-700">
-                      {act.activity_type}
+                      {translateActivityType(act.activity_type)}
                     </span>
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
@@ -226,22 +223,22 @@ export const ActivityTrackerPage: React.FC = () => {
                           : 'bg-blue-100 text-blue-800'
                       }`}
                     >
-                      {act.is_organic ? 'Organic' : 'Chemical'}
+                      {act.is_organic ? t('badge_organic') : t('badge_chemical')}
                     </span>
                     <span className="text-[11px] text-gray-400">
-                      Date: {act.activity_date}
+                      {t('th_activity_date')}: {act.activity_date}
                     </span>
                   </div>
 
                   <div className="text-xs text-gray-700 space-y-0.5">
                     {act.product_used && (
                       <div>
-                        <strong>Product:</strong> {act.product_used} {act.quantity && `(${act.quantity})`}
+                        <strong>{t('th_product')}:</strong> {act.product_used} {act.quantity && `(${act.quantity})`}
                       </div>
                     )}
                     {act.pest_disease && (
                       <div className="text-gray-500">
-                        <strong>Target:</strong> {act.pest_disease}
+                        <strong>{t('th_pest_target')}:</strong> {act.pest_disease}
                       </div>
                     )}
                     {act.notes && (
@@ -255,7 +252,7 @@ export const ActivityTrackerPage: React.FC = () => {
                 {act.follow_up_date && (
                   <div className="text-xs text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-amber-600" />
-                    <span>Follow-Up: {act.follow_up_date}</span>
+                    <span>{t('th_follow_up')}: {act.follow_up_date}</span>
                   </div>
                 )}
 
@@ -266,8 +263,8 @@ export const ActivityTrackerPage: React.FC = () => {
 
                 <button
                   onClick={() => handleDelete(act.id)}
-                  title="Remove log entry"
-                  className="p-1.5 text-gray-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition"
+                  title={t('btn_delete')}
+                  className="p-1.5 text-gray-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -283,19 +280,20 @@ export const ActivityTrackerPage: React.FC = () => {
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative">
             <button
               onClick={() => setShowModal(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-lg font-bold p-1 rounded-lg"
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-lg font-bold p-1 rounded-lg cursor-pointer"
+              aria-label={t('btn_close')}
             >
               ✕
             </button>
 
             <h3 className="text-lg font-bold text-gray-900 mb-4">
-              Log Farming Activity / Spray Record
+              {t('modal_add_activity_title')}
             </h3>
 
             <form onSubmit={handleCreate} className="space-y-4 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-gray-700 mb-1">Crop Name:</label>
+                  <label className="block font-semibold text-gray-700 mb-1">{t('field_crop_name')}</label>
                   <input
                     type="text"
                     required
@@ -306,7 +304,7 @@ export const ActivityTrackerPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-gray-700 mb-1">Date:</label>
+                  <label className="block font-semibold text-gray-700 mb-1">{t('field_activity_date')}</label>
                   <input
                     type="date"
                     required
@@ -319,23 +317,24 @@ export const ActivityTrackerPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-gray-700 mb-1">Activity Type:</label>
+                  <label className="block font-semibold text-gray-700 mb-1">{t('field_activity_type')}</label>
                   <select
                     value={formData.activity_type}
                     onChange={(e) => setFormData({ ...formData, activity_type: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
                   >
-                    <option value="Spraying">Foliar Spraying</option>
-                    <option value="Organic Treatment">Organic / Bio-Inoculation</option>
-                    <option value="Fertilizing">Soil Fertilizing / Top Dressing</option>
-                    <option value="Weeding">Manual / Mechanical Weeding</option>
-                    <option value="Sowing">Sowing / Transplanting</option>
-                    <option value="Harvesting">Harvesting</option>
+                    <option value="Spraying">{translateActivityType('Spraying')}</option>
+                    <option value="Organic Treatment">{translateActivityType('Organic Treatment')}</option>
+                    <option value="Fertilizer">{translateActivityType('Fertilizer')}</option>
+                    <option value="Irrigation">{translateActivityType('Irrigation')}</option>
+                    <option value="Weeding">{translateActivityType('Weeding')}</option>
+                    <option value="Pruning">{translateActivityType('Pruning')}</option>
+                    <option value="Harvesting">{translateActivityType('Harvesting')}</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-gray-700 mb-1">Cost (₹):</label>
+                  <label className="block font-semibold text-gray-700 mb-1">{t('field_input_cost')}</label>
                   <input
                     type="number"
                     min="0"
@@ -347,10 +346,10 @@ export const ActivityTrackerPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-semibold text-gray-700 mb-1">Product Used:</label>
+                <label className="block font-semibold text-gray-700 mb-1">{t('field_product_used')}</label>
                 <input
                   type="text"
-                  placeholder="e.g. Neem Oil 10,000 ppm or Mancozeb 75% WP"
+                  placeholder={t('field_product_placeholder')}
                   value={formData.product_used}
                   onChange={(e) => setFormData({ ...formData, product_used: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
@@ -359,10 +358,10 @@ export const ActivityTrackerPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-gray-700 mb-1">Quantity / Volume:</label>
+                  <label className="block font-semibold text-gray-700 mb-1">{t('field_quantity_dosage')}</label>
                   <input
                     type="text"
-                    placeholder="e.g. 500 ml in 150 L water"
+                    placeholder={t('field_quantity_placeholder')}
                     value={formData.quantity}
                     onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
@@ -370,7 +369,7 @@ export const ActivityTrackerPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-gray-700 mb-1">Follow-Up Date (Optional):</label>
+                  <label className="block font-semibold text-gray-700 mb-1">{t('field_follow_up_date')}</label>
                   <input
                     type="date"
                     value={formData.follow_up_date}
@@ -389,15 +388,15 @@ export const ActivityTrackerPage: React.FC = () => {
                   className="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 cursor-pointer"
                 />
                 <label htmlFor="is_organic" className="font-semibold text-gray-800 cursor-pointer">
-                  This is an Organic / Bio-treatment (Zero toxic residues)
+                  {t('field_is_organic')}
                 </label>
               </div>
 
               <div>
-                <label className="block font-semibold text-gray-700 mb-1">Observation Notes:</label>
+                <label className="block font-semibold text-gray-700 mb-1">{t('field_notes')}</label>
                 <textarea
                   rows={2}
-                  placeholder="Field observations, pest density, morning weather..."
+                  placeholder={t('field_notes_placeholder')}
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
@@ -408,15 +407,15 @@ export const ActivityTrackerPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-100 cursor-pointer"
                 >
-                  Cancel
+                  {t('btn_cancel')}
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition"
+                  className="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer"
                 >
-                  Save to Logbook
+                  {t('btn_save_activity_log')}
                 </button>
               </div>
             </form>

@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
 import { Mic, MicOff, Volume2, VolumeX } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface VoiceInputProps {
   onTranscript: (text: string) => void;
   language?: string;
 }
 
-export const VoiceInputButton: React.FC<VoiceInputProps> = ({ onTranscript, language = 'en' }) => {
+export const VoiceInputButton: React.FC<VoiceInputProps> = ({ onTranscript, language }) => {
   const [isListening, setIsListening] = useState(false);
   const [supported, setSupported] = useState(true);
+  const { language: currentLang, t } = useLanguage();
+
+  const langToUse = language || currentLang;
 
   const startListening = () => {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -24,8 +28,8 @@ export const VoiceInputButton: React.FC<VoiceInputProps> = ({ onTranscript, lang
       recognition.interimResults = false;
 
       // Select speech recognition language
-      if (language === 'kn') recognition.lang = 'kn-IN';
-      else if (language === 'hi') recognition.lang = 'hi-IN';
+      if (langToUse === 'kn') recognition.lang = 'kn-IN';
+      else if (langToUse === 'hi') recognition.lang = 'hi-IN';
       else recognition.lang = 'en-IN';
 
       recognition.onstart = () => setIsListening(true);
@@ -50,7 +54,7 @@ export const VoiceInputButton: React.FC<VoiceInputProps> = ({ onTranscript, lang
     <button
       type="button"
       onClick={startListening}
-      title={isListening ? 'Listening...' : 'Voice Input (Click to speak)'}
+      title={isListening ? t('voice_listening') : t('voice_click_to_speak')}
       className={`p-2.5 rounded-xl transition-all duration-200 flex items-center justify-center ${
         isListening
           ? 'bg-rose-500 text-white animate-pulse shadow-md ring-2 ring-rose-300'
@@ -67,8 +71,11 @@ interface VoiceSpeakProps {
   language?: string;
 }
 
-export const VoiceSpeakButton: React.FC<VoiceSpeakProps> = ({ text, language = 'en' }) => {
+export const VoiceSpeakButton: React.FC<VoiceSpeakProps> = ({ text, language }) => {
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const { language: currentLang, t } = useLanguage();
+
+  const langToUse = language || currentLang;
 
   const speak = () => {
     if (!('speechSynthesis' in window)) {
@@ -82,18 +89,20 @@ export const VoiceSpeakButton: React.FC<VoiceSpeakProps> = ({ text, language = '
       return;
     }
 
-    // Strip markdown formatting for cleaner speech
+    // Strip markdown formatting symbols before speaking
     const cleanText = text
-      .replace(/(\*\*|__)(.*?)\1/g, '$2')
-      .replace(/(\*|_)(.*?)\1/g, '$2')
-      .replace(/#+\s/g, '')
+      .replace(/\*\*(.*?)\*\*/g, '$1')
+      .replace(/\*(.*?)\*/g, '$1')
+      .replace(/#{1,6}\s?/g, '')
       .replace(/\[(.*?)\]\(.*?\)/g, '$1')
-      .replace(/- /g, '');
+      .replace(/[-*]\s/g, '');
 
     const utterance = new SpeechSynthesisUtterance(cleanText);
-    if (language === 'kn') utterance.lang = 'kn-IN';
-    else if (language === 'hi') utterance.lang = 'hi-IN';
+    if (langToUse === 'kn') utterance.lang = 'kn-IN';
+    else if (langToUse === 'hi') utterance.lang = 'hi-IN';
     else utterance.lang = 'en-IN';
+
+    utterance.rate = 0.95;
 
     utterance.onstart = () => setIsSpeaking(true);
     utterance.onend = () => setIsSpeaking(false);
@@ -106,15 +115,15 @@ export const VoiceSpeakButton: React.FC<VoiceSpeakProps> = ({ text, language = '
     <button
       type="button"
       onClick={speak}
-      title={isSpeaking ? 'Stop audio' : 'Listen to response'}
-      className={`p-1.5 rounded-lg transition-colors text-xs flex items-center gap-1 ${
+      title={isSpeaking ? t('voice_stop_speaking') : t('voice_read_aloud')}
+      className={`p-1.5 rounded-lg transition text-xs flex items-center gap-1 ${
         isSpeaking
-          ? 'bg-emerald-600 text-white font-medium shadow-xs'
-          : 'text-emerald-700 hover:bg-emerald-100 bg-emerald-50/70 border border-emerald-200'
+          ? 'bg-amber-100 text-amber-800 animate-pulse'
+          : 'text-gray-500 hover:text-emerald-700 hover:bg-emerald-50'
       }`}
     >
-      {isSpeaking ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-      <span>{isSpeaking ? 'Mute' : 'Listen'}</span>
+      {isSpeaking ? <VolumeX className="w-4 h-4 text-amber-600" /> : <Volume2 className="w-4 h-4" />}
+      <span className="hidden sm:inline">{isSpeaking ? t('voice_stop_speaking') : t('voice_read_aloud')}</span>
     </button>
   );
 };

@@ -2,18 +2,17 @@ import React, { useState, useEffect } from 'react';
 import {
   ScanLine,
   UploadCloud,
-  CheckCircle2,
   AlertTriangle,
   Info,
   ExternalLink,
   ShieldCheck,
   Leaf,
   History,
-  RotateCcw,
-  Sparkles
+  RotateCcw
 } from 'lucide-react';
 import { api } from '../services/api';
 import { DiseasePrediction } from '../types';
+import { useLanguage } from '../context/LanguageContext';
 
 const POPULAR_CROPS = [
   'Tomato',
@@ -25,6 +24,7 @@ const POPULAR_CROPS = [
 ];
 
 export const DiseaseDetectionPage: React.FC = () => {
+  const { t, translateCropName } = useLanguage();
   const [selectedCrop, setSelectedCrop] = useState<string>('Tomato');
   const [customCrop, setCustomCrop] = useState<string>('');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -51,7 +51,7 @@ export const DiseaseDetectionPage: React.FC = () => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       if (file.size > 10 * 1024 * 1024) {
-        setError('Image file exceeds maximum 10 MB limit.');
+        setError(t('err_file_size'));
         return;
       }
       setSelectedFile(file);
@@ -65,11 +65,11 @@ export const DiseaseDetectionPage: React.FC = () => {
     const finalCrop = customCrop.trim() ? customCrop.trim() : selectedCrop;
 
     if (!finalCrop) {
-      setError('Please select or specify the crop name.');
+      setError(t('err_select_crop'));
       return;
     }
     if (!selectedFile) {
-      setError('Please upload a clear photograph of the affected crop leaf or stem.');
+      setError(t('err_upload_file'));
       return;
     }
 
@@ -81,7 +81,7 @@ export const DiseaseDetectionPage: React.FC = () => {
       setResult(diagnosis);
       loadHistory();
     } catch (err: any) {
-      setError(err.message || 'Diagnostic analysis failed. Please try again.');
+      setError(err.message || t('please_wait'));
     } finally {
       setLoading(false);
     }
@@ -100,13 +100,13 @@ export const DiseaseDetectionPage: React.FC = () => {
       <div className="mb-8 text-center max-w-2xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold mb-3">
           <ScanLine className="w-4 h-4 text-emerald-600" />
-          <span>Feature 2: AI Crop Disease Detection</span>
+          <span>{t('disease_badge')}</span>
         </div>
         <h1 className="text-3xl font-extrabold text-emerald-950 mb-2">
-          Diagnostic Leaf & Pest Analysis
+          {t('disease_title')}
         </h1>
         <p className="text-xs sm:text-sm text-gray-600">
-          Upload an image of your affected crop leaf, fruit, or stem. Our diagnostic engine evaluates disease patterns, provides verified chemical and organic treatments, and links directly to ICAR guidelines.
+          {t('disease_desc')}
         </p>
       </div>
 
@@ -115,7 +115,7 @@ export const DiseaseDetectionPage: React.FC = () => {
         <div className="lg:col-span-7">
           <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
             <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-              <span>Step 1: Select Crop & Upload Image</span>
+              <span>{t('disease_step1_title')}</span>
             </h2>
 
             {error && (
@@ -129,7 +129,7 @@ export const DiseaseDetectionPage: React.FC = () => {
               {/* Crop Selector */}
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-2">
-                  Select Crop:
+                  {t('label_select_crop')}
                 </label>
                 <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-2">
                   {POPULAR_CROPS.map((c) => (
@@ -137,19 +137,19 @@ export const DiseaseDetectionPage: React.FC = () => {
                       type="button"
                       key={c}
                       onClick={() => { setSelectedCrop(c); setCustomCrop(''); }}
-                      className={`px-3 py-2 rounded-xl text-xs font-medium border text-center transition ${
+                      className={`px-3 py-2 rounded-xl text-xs font-medium border text-center transition cursor-pointer ${
                         selectedCrop === c && !customCrop
                           ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
                           : 'bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100'
                       }`}
                     >
-                      {c}
+                      {translateCropName(c)}
                     </button>
                   ))}
                 </div>
                 <input
                   type="text"
-                  placeholder="Or enter other crop name (e.g. Maize, Brinjal, Soybean)"
+                  placeholder={t('custom_crop_placeholder')}
                   value={customCrop}
                   onChange={(e) => setCustomCrop(e.target.value)}
                   className="w-full text-xs px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
@@ -159,7 +159,7 @@ export const DiseaseDetectionPage: React.FC = () => {
               {/* Image Upload Box */}
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-2">
-                  Upload Leaf Photo (PNG, JPG, WebP max 10MB):
+                  {t('upload_box_label')}
                 </label>
 
                 {previewUrl ? (
@@ -172,10 +172,10 @@ export const DiseaseDetectionPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={resetForm}
-                      className="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-black/60 text-white text-xs hover:bg-black/80 transition flex items-center gap-1"
+                      className="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-black/60 text-white text-xs hover:bg-black/80 transition flex items-center gap-1 cursor-pointer"
                     >
                       <RotateCcw className="w-3 h-3" />
-                      <span>Change</span>
+                      <span>{t('btn_change')}</span>
                     </button>
                   </div>
                 ) : (
@@ -184,10 +184,10 @@ export const DiseaseDetectionPage: React.FC = () => {
                       <UploadCloud className="w-6 h-6" />
                     </div>
                     <span className="text-xs font-semibold text-gray-800 mb-1">
-                      Click to upload or drag & drop leaf image
+                      {t('upload_click_or_drag')}
                     </span>
                     <span className="text-[11px] text-gray-400">
-                      Clear close-up photograph of symptoms yields highest diagnostic accuracy
+                      {t('upload_hint')}
                     </span>
                     <input
                       type="file"
@@ -203,17 +203,17 @@ export const DiseaseDetectionPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading || !selectedFile}
-                className="w-full py-3 px-4 rounded-xl font-bold text-sm bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition shadow-md flex items-center justify-center gap-2"
+                className="w-full py-3 px-4 rounded-xl font-bold text-sm bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 {loading ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    <span>Analyzing Leaf Pathology...</span>
+                    <span>{t('btn_analyzing')}</span>
                   </>
                 ) : (
                   <>
                     <ScanLine className="w-4 h-4" />
-                    <span>Diagnose Crop Symptoms</span>
+                    <span>{t('btn_run_diagnostic')}</span>
                   </>
                 )}
               </button>
@@ -224,7 +224,7 @@ export const DiseaseDetectionPage: React.FC = () => {
           <div className="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
             <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <div className="leading-relaxed">
-              <strong>Demonstration & Heuristic Transparency:</strong> All diagnostic findings are generated by KrishiRakshak's agronomic heuristic model and verified agricultural pathology standards. Never substitute algorithmic diagnoses for certified local agricultural officer field inspections.
+              {t('diag_demo_notice')}
             </div>
           </div>
         </div>
@@ -237,7 +237,7 @@ export const DiseaseDetectionPage: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
-                    Diagnosis Result
+                    {t('diag_result_title')}
                   </span>
                   {result.is_demo_mode && (
                     <span className="text-[11px] font-medium text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">
@@ -250,7 +250,7 @@ export const DiseaseDetectionPage: React.FC = () => {
                 </h3>
                 {result.scientific_name && (
                   <p className="text-xs italic text-gray-500 font-serif">
-                    Pathogen: {result.scientific_name}
+                    {t('diag_causal_pathogen')}: {result.scientific_name}
                   </p>
                 )}
               </div>
@@ -258,7 +258,7 @@ export const DiseaseDetectionPage: React.FC = () => {
               {/* Confidence & Severity Meters */}
               <div className="grid grid-cols-2 gap-3 p-3 bg-gray-50 rounded-xl border border-gray-200">
                 <div>
-                  <div className="text-[11px] text-gray-500 font-medium mb-1">Confidence Score</div>
+                  <div className="text-[11px] text-gray-500 font-medium mb-1">{t('diag_confidence')}</div>
                   <div className="text-base font-bold text-emerald-700">
                     {Math.round(result.confidence * 100)}%
                   </div>
@@ -271,7 +271,7 @@ export const DiseaseDetectionPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <div className="text-[11px] text-gray-500 font-medium mb-1">Severity Level</div>
+                  <div className="text-[11px] text-gray-500 font-medium mb-1">{t('diag_severity')}</div>
                   <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${
                     result.severity === 'Severe'
                       ? 'bg-rose-100 text-rose-800'
@@ -287,7 +287,7 @@ export const DiseaseDetectionPage: React.FC = () => {
               {/* Symptoms */}
               {result.symptoms && (
                 <div>
-                  <h4 className="text-xs font-bold text-gray-800 uppercase tracking-wide mb-1">Observed Symptoms:</h4>
+                  <h4 className="text-xs font-bold text-gray-800 uppercase tracking-wide mb-1">{t('diag_symptoms')}:</h4>
                   <p className="text-xs text-gray-600 leading-relaxed bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100">
                     {result.symptoms}
                   </p>
@@ -297,7 +297,7 @@ export const DiseaseDetectionPage: React.FC = () => {
               {/* Causes */}
               {result.causes && (
                 <div>
-                  <h4 className="text-xs font-bold text-gray-800 uppercase tracking-wide mb-1">Environmental Drivers:</h4>
+                  <h4 className="text-xs font-bold text-gray-800 uppercase tracking-wide mb-1">{t('diag_causes')}:</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     {result.causes}
                   </p>
@@ -309,7 +309,7 @@ export const DiseaseDetectionPage: React.FC = () => {
                 <div className="p-3.5 bg-emerald-50 rounded-xl border border-emerald-200">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 mb-1">
                     <Leaf className="w-4 h-4 text-emerald-600" />
-                    <span>Recommended Organic / Bio-Control:</span>
+                    <span>{t('diag_organic')}:</span>
                   </div>
                   <p className="text-xs text-emerald-800 leading-relaxed">
                     {result.organic_treatment}
@@ -322,7 +322,7 @@ export const DiseaseDetectionPage: React.FC = () => {
                 <div className="p-3.5 bg-blue-50 rounded-xl border border-blue-200">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-blue-900 mb-1">
                     <ShieldCheck className="w-4 h-4 text-blue-600" />
-                    <span>Approved Chemical Management:</span>
+                    <span>{t('diag_chemical')}:</span>
                   </div>
                   <p className="text-xs text-blue-800 leading-relaxed">
                     {result.chemical_treatment}
@@ -339,7 +339,7 @@ export const DiseaseDetectionPage: React.FC = () => {
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-xs text-emerald-700 hover:text-emerald-800 font-semibold"
                   >
-                    <span>Read Official ICAR Research Advisory</span>
+                    <span>{t('diag_guidelines_link')}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
@@ -350,10 +350,7 @@ export const DiseaseDetectionPage: React.FC = () => {
               <div className="w-12 h-12 rounded-full bg-gray-200 text-gray-400 flex items-center justify-center mb-3">
                 <ScanLine className="w-6 h-6" />
               </div>
-              <h3 className="text-sm font-bold text-gray-700 mb-1">Awaiting Image Submission</h3>
-              <p className="text-xs text-gray-500 max-w-xs leading-relaxed">
-                Choose a crop, upload an affected leaf image on the left, and click Diagnose to view the full pathological analysis.
-              </p>
+              <h3 className="text-sm font-bold text-gray-700 mb-1">{t('history_empty')}</h3>
             </div>
           )}
         </div>
@@ -364,14 +361,14 @@ export const DiseaseDetectionPage: React.FC = () => {
         <div className="mt-12 pt-8 border-t border-gray-200">
           <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
             <History className="w-5 h-5 text-emerald-600" />
-            <span>Recent Diagnoses Log</span>
+            <span>{t('history_title')}</span>
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {history.slice(0, 3).map((item) => (
               <div key={item.id} className="p-4 rounded-xl bg-white border border-gray-200 shadow-2xs">
                 <div className="flex items-center justify-between text-xs text-gray-500 mb-1">
-                  <span className="font-semibold text-emerald-800">{item.crop_name}</span>
+                  <span className="font-semibold text-emerald-800">{translateCropName(item.crop_name)}</span>
                   <span>{Math.round(item.confidence * 100)}% match</span>
                 </div>
                 <h4 className="text-sm font-bold text-gray-900 mb-1">{item.disease_name}</h4>
