@@ -4,8 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from backend.app.core.config import settings
-from backend.app.core.database import engine, Base, SessionLocal
-from backend.app.services.seed_data import seed_database
+from backend.app.core.database import ensure_initialized
 
 # Import routers
 from backend.app.api.auth import router as auth_router
@@ -24,14 +23,7 @@ from backend.app.api.dashboard import router as dashboard_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Create tables if not exist
-    Base.metadata.create_all(bind=engine)
-    # Seed authentic agricultural dataset
-    db = SessionLocal()
-    try:
-        seed_database(db)
-    finally:
-        db.close()
+    ensure_initialized()
     yield
 
 app = FastAPI(

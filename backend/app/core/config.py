@@ -2,12 +2,21 @@ import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_DIR = PROJECT_ROOT / "data"
-UPLOADS_DIR = PROJECT_ROOT / "uploads"
+IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
 
-# Ensure data and uploads directories exist inside PROJECT_ROOT
-DATA_DIR.mkdir(parents=True, exist_ok=True)
-UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+def _resolve_writable_dir(preferred: Path, tmp_fallback: Path) -> Path:
+    if IS_VERCEL:
+        tmp_fallback.mkdir(parents=True, exist_ok=True)
+        return tmp_fallback
+    try:
+        preferred.mkdir(parents=True, exist_ok=True)
+        return preferred
+    except OSError:
+        tmp_fallback.mkdir(parents=True, exist_ok=True)
+        return tmp_fallback
+
+DATA_DIR = _resolve_writable_dir(PROJECT_ROOT / "data", Path("/tmp/krishirakshak_data"))
+UPLOADS_DIR = _resolve_writable_dir(PROJECT_ROOT / "uploads", Path("/tmp/krishirakshak_uploads"))
 
 class Settings:
     PROJECT_NAME: str = "KrishiRakshak"

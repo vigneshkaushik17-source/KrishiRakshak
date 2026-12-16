@@ -115,6 +115,62 @@ COMPARISON_MATRICES = [
             "pre_harvest_interval": "0 days",
             "suitability": "Optimal for organic basmati and indigenous heritage rice varieties"
         }
+    },
+    {
+        "id": "potato-late-blight",
+        "crop": "Potato",
+        "pest_disease": "Late Blight (Phytophthora infestans)",
+        "scenario": "Rapidly spreading water-soaked foliar lesions during cool, foggy winter mornings.",
+        "chemical": {
+            "title": "Cymoxanil 8% + Mancozeb 64% WP / Metalaxyl-M + Mancozeb",
+            "cost": "₹1,050 - ₹1,450 per acre per spray",
+            "effectiveness": "Very High curative & antisporulant action (92-95%)",
+            "safety_precautions": "Full coverall, particulate mask, chemical goggles and gloves required.",
+            "environmental_considerations": "Toxic to aquatic organisms; avoid spraying before heavy rain.",
+            "availability": "Widely stocked across potato belts (UP, Punjab, West Bengal)",
+            "application_complexity": "Moderate: needs strict 7-day spray rotation to avoid resistance",
+            "pre_harvest_interval": "7 to 14 days",
+            "suitability": "Necessary during sudden epiphytotic foggy outbreaks (>15% incidence)"
+        },
+        "organic": {
+            "title": "Copper Oxychloride 50% WP + Trichoderma-Enriched FYM",
+            "cost": "₹420 - ₹620 per acre",
+            "effectiveness": "Good preventive barrier protection (78-84% when started before fog onset)",
+            "safety_precautions": "Basic dust mask and gloves during powder mixing.",
+            "environmental_considerations": "Permitted under NPOP/OMRI organic standards when copper limits respected.",
+            "availability": "Readily available at agricultural cooperatives & KVKs",
+            "application_complexity": "Easy: apply uniformly on upper and lower leaves every 7-10 days",
+            "pre_harvest_interval": "5 days",
+            "suitability": "Ideal for preventive management in certified organic seed and table potato plots"
+        }
+    },
+    {
+        "id": "wheat-yellow-rust",
+        "crop": "Wheat",
+        "pest_disease": "Yellow (Stripe) Rust (Puccinia striiformis)",
+        "scenario": "Linear yellow powdery pustules on flag leaves threatening grain filling in Rabi wheat.",
+        "chemical": {
+            "title": "Propiconazole 25% EC (Tilt) / Tebuconazole 25.9% EC",
+            "cost": "₹650 - ₹900 per acre",
+            "effectiveness": "Very High systemic eradication (94-97%)",
+            "safety_precautions": "Wear nitrile gloves, organic vapor mask, and eye shield.",
+            "environmental_considerations": "Moderate aquatic hazard; prevent drift into adjacent mustard or fodder crops.",
+            "availability": "High across northern wheat-growing states",
+            "application_complexity": "Low to Moderate",
+            "pre_harvest_interval": "20 to 25 days",
+            "suitability": "Recommended if rust stripes appear on flag leaves across >10% plants"
+        },
+        "organic": {
+            "title": "Fermented Buttermilk Spray + Pseudomonas fluorescens + Resistant Cultivars",
+            "cost": "₹220 - ₹350 per acre",
+            "effectiveness": "Moderate to Good preventive suppression (70-80% alongside resistant varieties)",
+            "safety_precautions": "Completely food-safe and non-toxic.",
+            "environmental_considerations": "Zero residue; enriches phyllosphere beneficial microflora.",
+            "availability": "On-farm preparation + KVK bio-agent supply",
+            "application_complexity": "Very Easy: filter sour buttermilk and spray at 5% dilution",
+            "pre_harvest_interval": "0 days",
+            "suitability": "Best combined with resistant varieties (HD-2967, PBW-725) for low-input wheat"
+        }
     }
 ]
 

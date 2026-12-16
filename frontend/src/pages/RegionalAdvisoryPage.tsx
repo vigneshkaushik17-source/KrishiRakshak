@@ -80,6 +80,8 @@ export const RegionalAdvisoryPage: React.FC = () => {
             <option value="Punjab">{translateStateName('Punjab')}</option>
             <option value="Uttar Pradesh">{translateStateName('Uttar Pradesh')}</option>
             <option value="Andhra Pradesh">{translateStateName('Andhra Pradesh')}</option>
+            <option value="Tamil Nadu">{translateStateName('Tamil Nadu')}</option>
+            <option value="Gujarat">{translateStateName('Gujarat')}</option>
           </select>
 
           <select

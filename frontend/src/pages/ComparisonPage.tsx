@@ -69,6 +69,8 @@ export const ComparisonPage: React.FC = () => {
             <option value="Cotton">{translateCropName('Cotton')}</option>
             <option value="Chilli">{translateCropName('Chilli')}</option>
             <option value="Rice">{translateCropName('Rice')}</option>
+            <option value="Potato">{translateCropName('Potato')}</option>
+            <option value="Wheat">{translateCropName('Wheat')}</option>
           </select>
         </div>
       </div>

@@ -7,6 +7,7 @@ from backend.app.models.models import (
     User,
     FarmerCrop,
     FarmingActivity,
+    DiseasePrediction,
     Notification
 )
 from backend.app.core.security import hash_password
@@ -136,6 +137,57 @@ def seed_database(db: Session):
             "toxicity_band": "Yellow",
             "environmental_hazard": "High threat to pollinating insect colonies. Regulated usage.",
             "source_reference": "CIBRC Pest Management Gazette"
+        },
+        {
+            "brand_name": "Pendimethalin 30% EC (Stomp)",
+            "technical_name": "Pendimethalin 30% EC",
+            "chemical_family": "Dinitroaniline",
+            "category": "Herbicide",
+            "registered_crops": "Cotton, Soybean, Groundnut, Wheat, Tomato, Chilli, Onion",
+            "target_pests": "Annual Grasses, Broadleaf Weeds (Echinochloa, Amaranthus, Trianthema)",
+            "label_dosage": "1.0 to 1.3 Litres per acre",
+            "dilution_ratio": "5.0 ml per Litre of water (in 200 L spray volume)",
+            "application_guidance": "Pre-emergence soil surface spray within 48 hours of sowing or before transplanting. Soil must have adequate moisture for thin herbicide film formation.",
+            "safety_precautions": "Do not disturb treated soil crust after spraying. Avoid drift onto germinating sensitive seedlings.",
+            "ppe_required": "Nitrile gloves, protective goggles, particulate mask, rubber boots.",
+            "pre_harvest_interval_days": 45,
+            "toxicity_band": "Blue",
+            "environmental_hazard": "Toxic to fish and aquatic organisms. Do not contaminate irrigation canals.",
+            "source_reference": "CIBRC Approved Herbicide Schedule"
+        },
+        {
+            "brand_name": "Bispyribac Sodium 10% SC (Nominee Gold)",
+            "technical_name": "Bispyribac Sodium 10% SC",
+            "chemical_family": "Pyrimidinylthiobenzoate",
+            "category": "Herbicide",
+            "registered_crops": "Rice (Paddy - Direct Seeded & Transplanted)",
+            "target_pests": "Barnyard Grass (Echinochloa crus-galli), Sedges (Cyperus spp.), Broadleaf Paddy Weeds",
+            "label_dosage": "80 to 100 ml per acre",
+            "dilution_ratio": "0.5 ml per Litre of water",
+            "application_guidance": "Early post-emergence foliar spray at 15-20 days after transplanting/sowing when weeds are at 2-4 leaf stage. Drain standing water before spraying and re-flood after 48 hours.",
+            "safety_precautions": "Use flat-fan nozzle only. Never tank-mix with organophosphate insecticides.",
+            "ppe_required": "Chemical-resistant gloves, face mask, full-sleeve apron, boots.",
+            "pre_harvest_interval_days": 30,
+            "toxicity_band": "Blue",
+            "environmental_hazard": "Low mammalian toxicity; keep out of fish-rearing paddy bunds for 72 hours.",
+            "source_reference": "ICAR-Directorate of Weed Research (DWR), Jabalpur & CIBRC"
+        },
+        {
+            "brand_name": "Carbendazim 12% + Mancozeb 63% WP (Saaf)",
+            "technical_name": "Carbendazim + Mancozeb 75% WP",
+            "chemical_family": "Benzimidazole + Dithiocarbamate",
+            "category": "Fungicide",
+            "registered_crops": "Potato, Tomato, Groundnut, Paddy, Chilli, Grapes",
+            "target_pests": "Leaf Spot, Early Blight, Anthracnose, Blast, Collar Rot, Tikka Disease",
+            "label_dosage": "400-500 g per acre",
+            "dilution_ratio": "2.0 g per Litre of water",
+            "application_guidance": "Dual systemic and contact fungicide. Also effective as seed treatment @ 2 g/kg seed before sowing to prevent soil-borne damping off.",
+            "safety_precautions": "Avoid inhalation of wettable powder dust while mixing. Do not mix with alkaline Bordeaux or lime sulphur.",
+            "ppe_required": "Dust respirator mask, nitrile gloves, goggles, full-length clothing.",
+            "pre_harvest_interval_days": 10,
+            "toxicity_band": "Green",
+            "environmental_hazard": "Moderate aquatic toxicity; avoid spraying immediately prior to heavy monsoon runoff.",
+            "source_reference": "CIBRC Fungicide Registration Dossier"
         }
     ]
 
@@ -227,6 +279,30 @@ def seed_database(db: Session):
             "limitations": "Must be strained carefully to avoid clogging spray nozzles. Odor during spraying.",
             "cost_level": "Low",
             "source_reference": "Tamil Nadu Agricultural University (TNAU) Organic Agronomy Division"
+        },
+        {
+            "name": "Pseudomonas fluorescens 1.0% WP (Bio-Bactericide)",
+            "category": "Bio-pesticide",
+            "target_pests": "Bacterial Leaf Blight, Rice Blast, Sheath Blight, Fusarium Wilt, Damping-off",
+            "suitable_crops": "Rice (Paddy), Tomato, Chilli, Banana, Groundnut, Ragi, Pulses",
+            "preparation_method": "Standardized talc-based antagonistic rhizobacteria formulation (2x10^8 CFU/g). Mix 10 g/L water for foliar spraying or 1 kg with 50 kg well-rotted FYM/vermicompost for soil application.",
+            "application_method": "Seed treatment @ 10 g/kg seed, seedling root dip for 30 minutes before transplanting, or foliar spray during early morning/evening.",
+            "benefits": "Produces siderophores and antibiotics (phenazine, DAPG) that outcompete bacterial & fungal pathogens while solubilizing soil phosphorus.",
+            "limitations": "Keep out of direct sunlight during storage; do not tank-mix with copper fungicides or antibiotics.",
+            "cost_level": "Low",
+            "source_reference": "ICAR-NBAIR & Tamil Nadu Agricultural University (TNAU)"
+        },
+        {
+            "name": "Agniastra (5-Ingredient Botanical Pest Repellent)",
+            "category": "Botanical Extract",
+            "target_pests": "Fruit Borer, Stem Borer, Leaf Roller, Mealybugs, Pod Borer, Large Caterpillars",
+            "suitable_crops": "Tomato, Chilli, Cotton, Red Gram, Maize, Brinjal",
+            "preparation_method": "Boil 10 L native cow urine with 1 kg crushed tobacco leaves, 500 g crushed green chilli, 500 g crushed garlic, and 5 kg crushed neem leaves in a clay or steel vessel until volume reduces to half. Cool for 48 hours and filter.",
+            "application_method": "Dilute 2.5 to 3 L of filtered Agniastra in 100 L water (2.5-3%) and spray thoroughly over crop foliage during evening hours.",
+            "benefits": "Rapid knockdown against stubborn borers and large larvae without synthetic organophosphate residues. Made entirely from local farm inputs.",
+            "limitations": "Strong pungent odor; wear eye protection and mask while boiling and spraying.",
+            "cost_level": "Very Low",
+            "source_reference": "Subhash Palekar Natural Farming (SPNF) & NCOF Technical Manual"
         }
     ]
 
@@ -445,6 +521,33 @@ Over 60% of arable land in India suffers from low Soil Organic Carbon (SOC < 0.5
             "recommendation": "Erect border crop of 2-3 rows of maize/sorghum to barrier against invasive thrips (Thrips parvispinus). Install 30 blue sticky traps per acre at 1 ft above canopy. Spray Lecanicillium lecanii bio-fungicide @ 5 g/L during humid evenings.",
             "pest_risks": "Black Thrips (Thrips parvispinus), Anthracnose/Die-back, Geminivirus.",
             "govt_resources": "ANGRAU Chilli Research Station, Lam, Guntur"
+        },
+        {
+            "state": "Tamil Nadu",
+            "district": "Thanjavur",
+            "season": "Zaid",
+            "crop": "Black Gram (Urad) & Sesame",
+            "recommendation": "Utilize residual rice fallow moisture for short-duration ADT-5 or VBN-8 black gram. Give foliar spray of 2% DAP + 1% KCl at flowering and 15 days later to boost pod filling during summer heat.",
+            "pest_risks": "Yellow Mosaic Virus (whitefly), Pod Borer, Powdery Mildew.",
+            "govt_resources": "TNAU Tamil Nadu Rice Research Institute (TRRI), Aduthurai"
+        },
+        {
+            "state": "Gujarat",
+            "district": "Anand",
+            "season": "Zaid",
+            "crop": "Summer Groundnut",
+            "recommendation": "Sow TAG-24 or GJG-31 after wheat harvest with seed treatment of Trichoderma viride @ 10 g/kg and Rhizobium culture. Apply gypsum @ 200 kg/acre at pegging stage for well-filled pods.",
+            "pest_risks": "Tikka Leaf Spot, Thrips, Bud Necrosis Virus, White Grub.",
+            "govt_resources": "Anand Agricultural University (AAU) & KVK Anand Helpline"
+        },
+        {
+            "state": "Karnataka",
+            "district": "Mysuru",
+            "season": "Kharif",
+            "crop": "Banana & Turmeric",
+            "recommendation": "Dip banana suckers in Pseudomonas fluorescens solution (20 g/L) before planting. Mulch turmeric beds with green leaves @ 6 tonnes/acre and drench with Trichoderma-enriched FYM against rhizome rot.",
+            "pest_risks": "Sigatoka Leaf Spot, Panama Wilt, Turmeric Rhizome Rot, Shoot Borer.",
+            "govt_resources": "KVK Suttur, Mysuru & ICAR-IIHR Regional Station"
         }
     ]
 
@@ -556,7 +659,21 @@ Over 60% of arable land in India suffers from low Soil Organic Carbon (SOC < 0.5
             is_organic=True,
             cost=300.0,
             notes="Scheduled preventive foliar wash before upcoming humid spell.",
-            follow_up_date="2026-11-08",
+            follow_up_date="2026-12-22",
+            status="Pending"
+        ),
+        FarmingActivity(
+            user_id=demo_user.id,
+            crop_name="Chilli",
+            activity_date="2026-11-04",
+            activity_type="Spraying",
+            pest_disease="Fruit Borer (Helicoverpa) above ETL",
+            product_used="Chlorantraniliprole 18.5% SC (Coragen)",
+            quantity="60 ml in 180 L water",
+            is_organic=False,
+            cost=850.0,
+            notes="Targeted evening spray with full PPE; 14-day PHI marked on plot board.",
+            follow_up_date="2026-12-24",
             status="Pending"
         )
     ]
@@ -575,7 +692,7 @@ Over 60% of arable land in India suffers from low Soil Organic Carbon (SOC < 0.5
         Notification(
             user_id=demo_user.id,
             title="Activity Follow-Up Reminder",
-            message="Your scheduled Trichoderma application for Tomato crop is due on 30-Oct-2026.",
+            message="Your scheduled Trichoderma application for Tomato crop is due for follow-up inspection.",
             category="ActivityReminder",
             is_read=False
         ),
@@ -596,5 +713,216 @@ Over 60% of arable land in India suffers from low Soil Organic Carbon (SOC < 0.5
     ]
     for sn in sample_notifications:
         db.add(sn)
+
+    # 6. Additional Sample Farmer Profiles for Profile Switcher Demo
+    lakshmi_user = User(
+        full_name="Lakshmi Devi",
+        email="lakshmi@krishirakshak.in",
+        mobile="+91 94480 11223",
+        password_hash=hash_password("Kisan@2026"),
+        state="Karnataka",
+        district="Mysuru",
+        preferred_language="kn"
+    )
+    rajeshwar_user = User(
+        full_name="Rajeshwar Patel",
+        email="rajeshwar@krishirakshak.in",
+        mobile="+91 98220 44556",
+        password_hash=hash_password("Kisan@2026"),
+        state="Maharashtra",
+        district="Pune",
+        preferred_language="hi"
+    )
+    db.add(lakshmi_user)
+    db.add(rajeshwar_user)
+    db.commit()
+    db.refresh(lakshmi_user)
+    db.refresh(rajeshwar_user)
+
+    db.add_all([
+        FarmerCrop(
+            user_id=lakshmi_user.id,
+            crop_name="Rice (Paddy)",
+            variety="Sona Masoori (Organic)",
+            farming_type="Organic",
+            farm_area_acres=3.0,
+            sowing_date="2026-07-18",
+            stage="Fruiting",
+            notes="SRI method with Azolla bio-fertilizer and Pseudomonas seed treatment."
+        ),
+        FarmerCrop(
+            user_id=lakshmi_user.id,
+            crop_name="Turmeric",
+            variety="Prathibha",
+            farming_type="Natural",
+            farm_area_acres=1.2,
+            sowing_date="2026-06-25",
+            stage="Vegetative",
+            notes="Mulched with dry paddy straw and drenched with Jeevamrutha."
+        ),
+        FarmerCrop(
+            user_id=rajeshwar_user.id,
+            crop_name="Soybean",
+            variety="JS-335",
+            farming_type="IPM",
+            farm_area_acres=4.0,
+            sowing_date="2026-07-05",
+            stage="Harvesting",
+            notes="Installed 5 pheromone traps per acre for Spodoptera surveillance."
+        ),
+        FarmerCrop(
+            user_id=rajeshwar_user.id,
+            crop_name="Cotton",
+            variety="BG-II Hybrid",
+            farming_type="IPM",
+            farm_area_acres=2.5,
+            sowing_date="2026-06-28",
+            stage="Flowering",
+            notes="Yellow sticky traps placed for whitefly monitoring."
+        )
+    ])
+
+    db.add_all([
+        FarmingActivity(
+            user_id=lakshmi_user.id,
+            crop_name="Rice (Paddy)",
+            activity_date="2026-10-12",
+            activity_type="Organic Treatment",
+            pest_disease="Blast Prevention",
+            product_used="Pseudomonas fluorescens 1.0% WP",
+            quantity="2 kg in 200 L water",
+            is_organic=True,
+            cost=360.0,
+            notes="Preventive foliar spray at panicle initiation stage.",
+            follow_up_date="2026-12-23",
+            status="Pending"
+        ),
+        FarmingActivity(
+            user_id=lakshmi_user.id,
+            crop_name="Turmeric",
+            activity_date="2026-10-02",
+            activity_type="Organic Treatment",
+            pest_disease="Rhizome Rot Protection",
+            product_used="Trichoderma viride + Jeevamrutha",
+            quantity="200 L soil drench",
+            is_organic=True,
+            cost=280.0,
+            notes="Good soil moisture after light showers.",
+            status="Completed"
+        ),
+        FarmingActivity(
+            user_id=rajeshwar_user.id,
+            crop_name="Cotton",
+            activity_date="2026-10-18",
+            activity_type="Spraying",
+            pest_disease="Sucking Pests (Whitefly & Jassids)",
+            product_used="Neem Oil 10,000 ppm",
+            quantity="600 ml in 150 L water",
+            is_organic=True,
+            cost=520.0,
+            notes="Sprayed late evening; sticky traps refreshed.",
+            status="Completed"
+        ),
+        FarmingActivity(
+            user_id=rajeshwar_user.id,
+            crop_name="Soybean",
+            activity_date="2026-10-10",
+            activity_type="Spraying",
+            pest_disease="Pod Borer Management",
+            product_used="Emamectin Benzoate 5% SG (Proclaim)",
+            quantity="90 g in 180 L water",
+            is_organic=False,
+            cost=720.0,
+            notes="Applied once ETL breached 3 larvae/meter row.",
+            follow_up_date="2026-12-25",
+            status="Pending"
+        )
+    ])
+
+    db.add_all([
+        Notification(
+            user_id=lakshmi_user.id,
+            title="Paddy Neck Blast Watch",
+            message="Cool morning dew in Mysuru favors leaf & neck blast. Inspect panicle nodes and maintain Pseudomonas spray.",
+            category="PestAlert",
+            is_read=False
+        ),
+        Notification(
+            user_id=rajeshwar_user.id,
+            title="Optimal Spray Window in Pune",
+            message="Calm winds (<8 km/h) expected tomorrow morning 6:30-9:00 AM for foliar bio-sprays.",
+            category="Weather",
+            is_read=False
+        )
+    ])
+
+    # 7. Sample Disease Diagnosis History (Demonstration Records)
+    sample_diagnoses = [
+        DiseasePrediction(
+            user_id=demo_user.id,
+            crop_name="Tomato",
+            disease_name="Tomato Early Blight",
+            scientific_name="Alternaria solani (Fungus)",
+            confidence=0.94,
+            severity="Moderate",
+            symptoms="Dark brown to black necrotic spots with characteristic concentric rings ('target-board' appearance) on older lower leaves.",
+            causes="High humidity (>85%), warm temperatures (24-29°C), and prolonged leaf wetness.",
+            chemical_treatment="Mancozeb 75% WP @ 2.5 g/L or Azoxystrobin + Difenoconazole SC @ 1.0 ml/L.",
+            organic_treatment="Cold-pressed Neem Oil (10,000 ppm) @ 3 ml/L and Trichoderma harzianum @ 5 g/L.",
+            preventive_measures="Mulch beds to prevent rain-splash; avoid overhead irrigation; 3-year crop rotation.",
+            advisory_link="https://icar-iihr.res.in/early-blight-tomato",
+            image_filename="demo_tomato_early_blight.jpg",
+            is_demo_mode=True
+        ),
+        DiseasePrediction(
+            user_id=demo_user.id,
+            crop_name="Chilli",
+            disease_name="Chilli Leaf Curl & Murda Complex",
+            scientific_name="Thrips & Mite Feeding + Geminivirus Complex",
+            confidence=0.90,
+            severity="Moderate",
+            symptoms="Upward boat-like curling of young leaves with elongated petioles and stunted shoot growth.",
+            causes="Warm dry spells favoring Scirtothrips dorsalis and broad mite multiplication.",
+            chemical_treatment="Fipronil 5% SC @ 2.0 ml/L or Spinetoram 11.7% SC @ 1.0 ml/L for severe thrips.",
+            organic_treatment="Install 30 blue sticky traps/acre; spray Beauveria bassiana @ 5 g/L or Neem oil @ 3 ml/L.",
+            preventive_measures="Grow 3 border rows of maize/bajra to block thrips drift.",
+            advisory_link="https://angrau.ac.in/chilli-pest-management",
+            image_filename="demo_chilli_leaf_curl.jpg",
+            is_demo_mode=True
+        ),
+        DiseasePrediction(
+            user_id=lakshmi_user.id,
+            crop_name="Rice",
+            disease_name="Rice Blast",
+            scientific_name="Magnaporthe oryzae (Fungus)",
+            confidence=0.95,
+            severity="Severe",
+            symptoms="Spindle-shaped elliptical lesions with greyish-white centres and dark brown borders on leaves.",
+            causes="Excessive nitrogen dose, cloudy weather with >90% humidity, and night dew.",
+            chemical_treatment="Tricyclazole 75% WP @ 0.6 g/L at tillering and boot leaf stage.",
+            organic_treatment="Foliar spray of Pseudomonas fluorescens @ 10 g/L and seed treatment with Trichoderma viride.",
+            preventive_measures="Split nitrogen into 3-4 doses; sow blast-resistant varieties.",
+            advisory_link="https://crri.icar.gov.in/blast-management",
+            image_filename="demo_rice_blast.jpg",
+            is_demo_mode=True
+        ),
+        DiseasePrediction(
+            user_id=None,
+            crop_name="Potato",
+            disease_name="Potato Late Blight",
+            scientific_name="Phytophthora infestans (Oomycete)",
+            confidence=0.96,
+            severity="Severe",
+            symptoms="Irregular water-soaked brown lesions on leaf margins with white downy mold underneath.",
+            causes="Cool, foggy weather (10-20°C) with relative humidity above 90%.",
+            chemical_treatment="Cymoxanil 8% + Mancozeb 64% WP @ 2.5 g/L or Dimethomorph 50% WP @ 1.0 g/L.",
+            organic_treatment="Copper Oxychloride 50% WP @ 2.5 g/L and Trichoderma-enriched soil compost.",
+            preventive_measures="Use certified seed tubers; proper earthing-up; dehaulm 10 days before harvest.",
+            advisory_link="https://cpri.icar.gov.in/late-blight",
+            image_filename="demo_potato_late_blight.jpg",
+            is_demo_mode=True
+        )
+    ]
+    db.add_all(sample_diagnoses)
 
     db.commit()
